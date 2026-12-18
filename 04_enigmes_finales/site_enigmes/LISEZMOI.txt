@@ -1,0 +1,55 @@
+INSTALLATION — SITE DES ÉNIGMES (DOSSIER 731)
+==============================================
+
+OPTION A — Avec Apache (recommandé, déjà installé chez toi)
+------------------------------------------------------------
+
+1. Copier les fichiers du site :
+
+   sudo mkdir -p /var/www/html/agence
+   sudo cp -r index.html epreuve1.html epreuve2.html epreuve3.html code.html src assets /var/www/html/agence/
+
+2. Installer le CGI de validation :
+
+   sudo cp valider.py /usr/lib/cgi-bin/valider.py
+   sudo chmod +x /usr/lib/cgi-bin/valider.py
+
+3. Activer le CGI et créer la route /valider :
+
+   sudo a2enmod cgi
+   sudo nano /etc/apache2/sites-available/000-default.conf
+
+   Ajouter DANS le bloc <VirtualHost> :
+
+       ScriptAlias /valider /usr/lib/cgi-bin/valider.py
+       <Directory "/usr/lib/cgi-bin">
+           Require all granted
+       </Directory>
+
+4. Relancer Apache :
+
+   sudo systemctl reload apache2
+
+5. Le site est accessible sur :  http://IP_DU_PC/agence
+   (le QR code actuel pointe vers http://10.58.214.101:8000
+   — c'est l'OPTION B, voir ci-dessous ; si tu passes par
+   Apache, demande-moi de régénérer le QR avec la bonne adresse)
+
+OPTION B — Sans Apache (serveur Python de secours)
+--------------------------------------------------
+
+   python3 serveur_enigmes.py
+
+   Site sur http://IP_DU_PC:8000 (correspond au QR code actuel).
+
+RÉGLAGES
+--------
+- Code secret : "314" (en haut de valider.py ou serveur_enigmes.py)
+- Broker MQTT : "localhost" (Mosquitto tourne sur ce PC)
+
+TEST RAPIDE
+-----------
+- Page : OK sur navigateur
+- Bon code : curl -X POST -H "Content-Type: application/json" \
+    -d '{"code":"314"}' http://localhost/valider
+  → {"ok": true, "mqtt": true} et le M5 décompte s'arrête

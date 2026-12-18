@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+<title>Désamorçage — Dossier 731</title>
+</head>
+<body>
+<div class="feuille">
+  <div class="tampon">CONFIDENTIEL</div>
+  <div class="sous">DOSSIER N°731 — PROCÉDURE FINALE</div>
+  <h2>DÉSAMORÇAGE</h2>
+  <div class="tag">[ SAISIR LES 3 FRAGMENTS DANS L'ORDRE ]</div>
+
+  <div class="separateur"></div>
+
+  <p class="txt">Vous avez les 3 fragments ? Alors chaque seconde compte. Saisissez le code complet (3 chiffres, dans l'ordre : fragment 1, fragment 2, fragment 3) et validez.</p>
+
+  <form id="form-code" novalidate>
+    <div class="code-row">
+      <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*"
+             maxlength="3" autocomplete="off" placeholder="···" aria-label="Code à 3 chiffres">
+      <button class="bouton" type="submit">DÉSARMORCER</button>
+    </div>
+    <div id="retour" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="nav">
+    <a class="bouton" href="epreuve3.html">← DOSSIER N°3</a>
+    <span class="vide"></span>
+  </div>
+</div>
+
+<div class="overlay" id="fin" hidden role="dialog" aria-modal="true" aria-label="Résultat">
+  <div class="grand-tampon vert">BOMBE DÉSARMORCÉE<br>MISSION ACCOMPLIE</div>
+  <div class="detail-sceau" id="fin-detail"></div>
+  <button class="bouton" id="fin-fermer">RETOUR</button>
+</div>
+
+<script src="src/main.js"></script>
+</body>
+</html>

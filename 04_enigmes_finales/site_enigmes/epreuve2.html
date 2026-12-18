@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+<title>Dossier n°2 — La transmission morse</title>
+</head>
+<body>
+<div class="feuille">
+  <div class="tampon">CONFIDENTIEL</div>
+  <div class="sous">DOSSIER N°731 — PIÈCE 2 SUR 3</div>
+  <h2>LA TRANSMISSION MORSE</h2>
+  <div class="tag">[ DÉCODAGE AUDIO ]</div>
+
+  <div class="separateur"></div>
+
+  <p class="txt">Nos services ont intercepté une transmission. Elle contient <strong>un chiffre, répété trois fois</strong>. C'est le fragment n°2.</p>
+
+  <div class="note">
+    <strong>Un bip court = un point (.)<br>Un bip long = un trait (-)</strong><br><br>
+    1. Écoutez les bips.<br>
+    2. Notez les points et les traits dans l'ordre.<br>
+    3. Retrouvez cette suite dans la table : le chiffre sur la même ligne est le fragment.
+  </div>
+
+  <p class="txt">Vous n'avez pas besoin de connaître le morse : il suffit de comparer ce que vous entendez avec la table.</p>
+
+  <div class="player">
+    <button class="bouton" id="btn-morse">▶ ÉCOUTER</button>
+    <span class="etat" id="morse-etat">en attente</span>
+  </div>
+
+  <table class="morse">
+    <caption>table de décodage — chiffres</caption>
+    <tr><td>0</td><td>-----</td><td>5</td><td>.....</td></tr>
+    <tr><td>1</td><td>.----</td><td>6</td><td>-....</td></tr>
+    <tr><td>2</td><td>..---</td><td>7</td><td>--...</td></tr>
+    <tr><td>3</td><td>...--</td><td>8</td><td>---..</td></tr>
+    <tr><td>4</td><td>....-</td><td>9</td><td>----.</td></tr>
+  </table>
+
+  <div class="fragment">fragment n°2 : chiffre décodé</div>
+
+  <div class="nav">
+    <a class="bouton" href="epreuve1.html">← DOSSIER N°1</a>
+    <a class="bouton" href="epreuve3.html">DOSSIER N°3 →</a>
+  </div>
+</div>
+
+<script src="src/main.js"></script>
+</body>
+</html>

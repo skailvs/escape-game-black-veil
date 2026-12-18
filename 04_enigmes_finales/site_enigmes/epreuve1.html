@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+<title>Dossier n°1 — Les 4 suspects</title>
+</head>
+<body>
+<div class="feuille">
+  <div class="tampon">CONFIDENTIEL</div>
+  <div class="sous">DOSSIER N°731 — PIÈCE 1 SUR 3</div>
+  <h2>LES 4 SUSPECTS</h2>
+  <div class="tag">[ OBSERVATION ]</div>
+
+  <div class="separateur"></div>
+
+  <p class="txt">Quatre agents ont accès au secteur. <strong>Un seul a déjà été signalé comme infiltré dans une affaire précédente.</strong></p>
+  <p class="txt">Retrouvez son nom dans vos dossiers précédents. <strong>Le fragment n°1 est le numéro inscrit sur son badge.</strong></p>
+
+  <div class="photos">
+    <button class="photo" data-src="assets/suspect1.png" data-nom="AGENT 01 — DUREV">
+      <img src="assets/suspect1.png" alt="Agent 01, Durev, badge numéro 5">
+      <span class="nom">AGENT 01 — DUREV</span>
+    </button>
+    <button class="photo" data-src="assets/suspect2.png" data-nom="AGENT 02 — SOLEN">
+      <img src="assets/suspect2.png" alt="Agent 02, Solen, badge numéro 9">
+      <span class="nom">AGENT 02 — SOLEN</span>
+    </button>
+    <button class="photo" data-src="assets/suspect3.png" data-nom="AGENT 03 — MAREKROV">
+      <img src="assets/suspect3.png" alt="Agent 03, Marekrov, badge numéro 3">
+      <span class="nom">AGENT 03 — MAREKROV</span>
+    </button>
+    <button class="photo" data-src="assets/suspect4.png" data-nom="AGENT 04 — VENCE">
+      <img src="assets/suspect4.png" alt="Agent 04, Vence, badge numéro 8">
+      <span class="nom">AGENT 04 — VENCE</span>
+    </button>
+  </div>
+  <p class="txt sous" style="margin-top:10px">// touchez une photo pour l'agrandir</p>
+  <div class="fragment">fragment n°1 : numéro du badge de l'agent déjà signalé</div>
+
+  <div class="nav">
+    <a class="bouton" href="index.html">← RETOUR</a>
+    <a class="bouton" href="epreuve2.html">DOSSIER N°2 →</a>
+  </div>
+</div>
+
+<div class="overlay" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <img id="zoom-img" src="" alt="Photo agrandie">
+  <div class="nom-photo" id="zoom-nom"></div>
+  <button class="bouton" id="zoom-fermer">FERMER</button>
+</div>
+
+<script src="src/main.js"></script>
+</body>
+</html>
